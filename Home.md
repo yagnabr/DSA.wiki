@@ -49,3 +49,30 @@ print(maxProduct(nums))  # Output: 16
 ### Conclusion:
 
 The `maxProduct` function has a space complexity of \( O(1) \), indicating that it uses a constant amount of extra space regardless of the size of the input list. This efficiency in space usage makes the function suitable for handling large input sizes without concern for excessive memory usage.
+
+
+### Time Complexity Analysis:
+
+1. **Nested Loops**:
+   - The function uses nested loops: one `for` loop iterating over each element (`i`), and an inner `while` loop iterating over subsequent elements (`j`).
+
+2. **Iterations**:
+   - The outer loop (`for i in range(length)`) iterates from `0` to `length-1`, which is \( O(n) \), where \( n \) is the number of elements in `nums`.
+   - The inner loop (`while j < length`) also iterates up to `length` for each iteration of `i`.
+
+3. **Product Calculation**:
+   - Inside the inner loop, the function calculates the product `prod` of `nums[i]` and `nums[j]`, which is a constant-time operation \( O(1) \).
+
+4. **Comparison and Assignment**:
+   - The comparison `if prod > max_prod` and the subsequent assignment `max_prod = prod` are constant-time operations \( O(1) \).
+
+5. **Final Calculation**:
+   - After finding the maximum product (`max_prod`), the function calculates `(i - 1) * (j - 1)`, which is also a constant-time operation \( O(1) \).
+
+### Overall Time Complexity:
+
+- Considering the nested loops and the operations inside them, the time complexity of the `maxProduct` function is dominated by the nested iterations \( O(n^2) \), where \( n \) is the number of elements in the `nums` list.
+
+### Conclusion:
+
+The provided `maxProduct` function has a time complexity of \( O(n^2) \) due to the nested loops that iterate through the list and compare each pair of elements to find the maximum product. This is a quadratic time complexity and may not be efficient for large lists as the number of operations grows quadratically with the input size. If efficiency is a concern, considering a more optimal approach like sorting or using a linear time complexity algorithm would be beneficial.
